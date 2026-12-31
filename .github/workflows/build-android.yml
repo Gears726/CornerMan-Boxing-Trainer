@@ -26,14 +26,15 @@ jobs:
 
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Extract and build
+      - name: Extract and build latest version
         run: |
+          archive=$(ls CornerMan-V*-Android-Source.zip | sort -V | tail -1)
           mkdir -p "$RUNNER_TEMP/cornerman"
-          unzip -o CornerMan-V1.0-Android-Source.zip -d "$RUNNER_TEMP/cornerman"
+          unzip -o "$archive" -d "$RUNNER_TEMP/cornerman"
           cd "$RUNNER_TEMP/cornerman"
           gradle --no-daemon :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: CornerMan-V1.0-APK
+          name: CornerMan-Android-APK
           path: ${{ runner.temp }}/cornerman/app/build/outputs/apk/debug/app-debug.apk
