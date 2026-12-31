@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111316">
+<title>CornerMan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="mark">CM</div><div><div class="brandname">CORNER<span>MAN</span></div><div class="brand-sub">BOXING TRAINER</div></div></div>
+  <button id="settingsShortcut" class="circle-button" aria-label="Settings">⚙</button>
+</header>
+
+<main id="main">
+<section id="train" class="screen active" aria-labelledby="trainTitle">
+  <div class="hero">
+    <div class="ring-art" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="eyebrow">ROUND TRAINING</div>
+    <h1 id="trainTitle">Ready to<br>train?</h1>
+    <p>Choose your rounds, work time and rest.</p>
+    <button class="primary" id="quickStart">START TRAINING <span>→</span></button>
+  </div>
+  <div class="heading-row"><h2>Training presets</h2><span class="muted">Choose your rounds</span></div>
+  <div class="preset-list">
+    <button class="preset" data-preset="starter"><div class="preset-copy"><strong>Starter rounds</strong><span>3 × 2 min · 60 sec rest</span></div><span class="arrow">›</span></button>
+    <button class="preset" data-preset="classic"><div class="preset-copy"><strong>Classic boxing</strong><span>3 × 3 min · 60 sec rest</span></div><span class="arrow">›</span></button>
+    <button class="preset" data-preset="shadow"><div class="preset-copy"><strong>Shadowboxing</strong><span>4 × 2 min · 45 sec rest</span></div><span class="arrow">›</span></button>
+    <button class="preset" data-preset="custom"><div class="preset-symbol custom-symbol">+</div><div class="preset-copy"><strong>Custom session</strong><span>Choose your own timing</span></div><span class="arrow">›</span></button>
+  </div>
+  <div class="heading-row"><h2>Your training</h2><button class="text-btn" data-open="history">View history</button></div>
+  <div class="metrics"><div><strong id="homeSessions">0</strong><span>Sessions</span></div><div><strong id="homeRounds">0</strong><span>Rounds</span></div><div><strong id="homeMinutes">0</strong><span>Work min</span></div></div>
+</section>
+
+<section id="timer" class="screen" aria-labelledby="timerTitle">
+  <div class="heading-row timer-heading"><div><div class="eyebrow">TRAINING TIMER</div><h1 id="timerTitle">Ring clock</h1></div><span id="phaseTag" class="status-chip">READY</span></div>
+  <div class="timer-card">
+    <div class="round-count">ROUND <span id="roundNow">1</span> <span class="muted">/ <span id="roundTotal">3</span></span></div>
+    <div id="timerRing" class="timer-ring" role="timer" aria-label="Round time remaining">
+      <div class="ring-inner"><div id="clock" class="clock">02:00</div><div id="clockLabel" class="clock-label">WORK TIME</div></div>
+    </div>
+    <div id="roundDots" class="round-dots" aria-hidden="true"></div>
+    <div class="timer-controls"><button id="resetTimer" class="secondary">RESET</button><button id="mainTimer" class="primary timer-main">START</button><button id="skipTimer" class="secondary">SKIP</button></div>
+    <p id="timerHint" class="timer-hint" aria-live="polite">Ready when you are.</p>
+    <button id="endSession" class="text-btn danger hidden">End & save session</button>
+  </div>
+
+  <div class="heading-row"><h2>Session setup</h2><span id="activePreset" class="muted">Starter rounds</span></div>
+  <div class="setup-card">
+    <label>Rounds<select id="rounds" aria-label="Number of rounds"></select></label>
+    <label>Work time<select id="work" aria-label="Work time"></select></label>
+    <label>Rest time<select id="rest" aria-label="Rest time"></select></label>
+    <label>Get ready<select id="prep" aria-label="Get ready countdown"></select></label>
+  </div>
+  <div class="time-summary"><span>Estimated session length</span><strong id="sessionLength">08:00</strong></div>
+</section>
+
+<section id="history" class="screen" aria-labelledby="historyTitle">
+  <h1 id="historyTitle">Training history</h1>
+  <p class="intro">Every session is saved on this device.</p>
+  <div class="metrics history-metrics"><div><strong id="histSessions">0</strong><span>Sessions</span></div><div><strong id="histRounds">0</strong><span>Rounds</span></div><div><strong id="histMinutes">0</strong><span>Work min</span></div></div>
+  <div class="heading-row"><h2>Recent sessions</h2><button id="clearHistory" class="text-btn danger">Clear</button></div>
+  <div id="historyList" class="history-list"></div>
+</section>
+
+<section id="settings" class="screen" aria-labelledby="settingsTitle">
+  <h1 id="settingsTitle">Settings</h1>
+  <div class="settings-card">
+    <label class="toggle-row"><div><strong>Round sounds</strong><span>Audible start, rest, and warning cues</span></div><input type="checkbox" id="soundToggle"><span class="switch"></span></label>
+    <label class="toggle-row"><div><strong>Voice announcements</strong><span>Round and rest prompts via device voice</span></div><input type="checkbox" id="voiceToggle"><span class="switch"></span></label>
+    <label class="toggle-row"><div><strong>Keep screen awake</strong><span>While a session is active</span></div><input type="checkbox" id="awakeToggle"><span class="switch"></span></label>
+    <button id="testSound" class="secondary wide">TEST AUDIO</button>
+  </div>
+  <div class="settings-card about">
+    <strong>CornerMan</strong><span>Version 1.0</span><span>Offline training timer. No account required.</span>
+    <p>Train at a pace appropriate for your ability, use safe technique, and stop if you feel unwell. This app is not medical advice.</p>
+  </div>
+</section>
+</main>
+
+<nav class="navigation" aria-label="Main navigation">
+  <button class="nav-btn selected" data-tab="train"><span class="nav-icon">▰</span>Train</button>
+  <button class="nav-btn" data-tab="timer"><span class="nav-icon">◴</span>Timer</button>
+  <button class="nav-btn" data-tab="history"><span class="nav-icon">▤</span>History</button>
+  <button class="nav-btn" data-tab="settings"><span class="nav-icon">⚙</span>Settings</button>
+</nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
